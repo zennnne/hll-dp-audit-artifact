@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 from dpsketch.audit import Family, GridConfig, read_summary
-from dpsketch.audit.summary import code_state
+from dpsketch.audit.summary import code_state, git_state
 from experiments import runner
 from experiments.runner import merge_shards, run_grid, run_shard
 
@@ -73,6 +73,15 @@ def test_code_state_changes_with_code_and_flags_dirty_code(tmp_path):
     assert len({str(s["code_tree"]) for s in (before, code_state(repo / "code"))}) == 2
 
 
+def test_state_outside_git_is_null_not_an_error(tmp_path, monkeypatch, capsys):
+    # the artifact unpacked from a ZIP has no .git → run with nulls + a warning instead of crashing
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+    (tmp_path / "code").mkdir()
+    assert code_state(tmp_path / "code") == {"commit": None, "dirty": None, "code_tree": None}
+    assert git_state(tmp_path / "code") == {"commit": None, "dirty": None}
+    assert "not inside a git repository" in capsys.readouterr().err
+
+
 def test_family_of_one_grid_is_the_grid():
     # full_grid wrapped as a single family → exactly the same points and α (numbers unchanged)
     grid = _grid(ps=(4, 6), n_over_n0s=(0.5, 1.0, 2.0))
@@ -100,11 +109,16 @@ def test_family_rejects_the_same_point_twice():
 # ---- run_shard / merge_shards ------------------------------------------------------------------------
 
 
+def _force_clean(state):
+    """dirty → False only inside git · outside git (artifact ZIP) the nulls stay"""
+    return state if state["dirty"] is None else state | {"dirty": False}
+
+
 @pytest.fixture(autouse=True)
 def clean_code_state(monkeypatch):
     """Shards in tests = clean code even if the worktree running the tests is dirty (merge rejects dirty shards) · real commit / code_tree"""
     real = runner.code_state
-    monkeypatch.setattr(runner, "code_state", lambda: real() | {"dirty": False})
+    monkeypatch.setattr(runner, "code_state", lambda: _force_clean(real()))
 
 
 def _family(**overrides):
@@ -145,9 +159,12 @@ def test_shard_config_records_git_and_points(tmp_path):
     shard_dir = run_shard(family, "s0", keys, tmp_path)
     config = json.loads((shard_dir / "config.json").read_text(encoding="utf-8"))
     assert config["points"] == keys
-    assert len(config["git"]["commit"]) == 40
-    assert isinstance(config["git"]["dirty"], bool)
-    assert set(config["git"]["code_tree"]) == {"code/dpsketch", "code/experiments"}
+    if config["git"]["commit"] is None:  # running outside git (artifact ZIP)
+        assert config["git"] == {"commit": None, "dirty": None, "code_tree": None}
+    else:
+        assert len(config["git"]["commit"]) == 40
+        assert isinstance(config["git"]["dirty"], bool)
+        assert set(config["git"]["code_tree"]) == {"code/dpsketch", "code/experiments"}
     assert config["alpha_point"] == family.alpha_point
 
 
@@ -268,6 +285,19 @@ def test_merge_refuses_dirty_shards_unless_allowed(tmp_path):
     config = json.loads(json_path.read_text(encoding="utf-8"))
     assert config["allow_dirty"] is True
     assert config["git"]["dirty"] is True
+
+
+def test_merge_of_shards_run_outside_git_records_null(tmp_path, monkeypatch):
+    nulls = {"commit": None, "dirty": None, "code_tree": None}
+    monkeypatch.setattr(runner, "code_state", lambda: dict(nulls))
+    family = _family()
+    _shards(family, tmp_path)
+    _, _, json_path = merge_shards(family, tmp_path, tmp_path / "merged")
+    git = json.loads(json_path.read_text(encoding="utf-8"))["git"]
+    assert git["code_tree"] is None and git["dirty"] is None
+    _edit_git(tmp_path / "tiny_family" / "s1", code_tree={"code/dpsketch": "x", "code/experiments": "y"})
+    with pytest.raises(ValueError, match="code"):  # one shard from git, one from outside → not the same code
+        merge_shards(family, tmp_path, tmp_path / "merged2")
 
 
 def test_clean_merge_records_allow_dirty_false(tmp_path):

@@ -88,6 +88,9 @@ def test_config_json_traces_back_to_commit(tmp_path):
     assert config["grid"]["hash_backend"] == "keyed_mix"
     assert config["alpha_point"] == grid.alpha_point
     assert config["family_size"] == 4
-    assert len(config["git"]["commit"]) == 40
-    assert isinstance(config["git"]["dirty"], bool)
+    if config["git"]["commit"] is None:  # running outside git (artifact ZIP)
+        assert config["git"]["dirty"] is None
+    else:
+        assert len(config["git"]["commit"]) == 40
+        assert isinstance(config["git"]["dirty"], bool)
     assert config["git"] == git

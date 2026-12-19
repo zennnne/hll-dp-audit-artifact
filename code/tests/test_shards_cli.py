@@ -15,10 +15,15 @@ from experiments import runner, shards
 LN2 = float(np.log(2))
 
 
+def _force_clean(state):
+    """dirty → False only inside git · outside git (artifact ZIP) the nulls stay"""
+    return state if state["dirty"] is None else state | {"dirty": False}
+
+
 @pytest.fixture(autouse=True)
 def clean_code_state(monkeypatch):
     real = runner.code_state
-    monkeypatch.setattr(runner, "code_state", lambda: real() | {"dirty": False})
+    monkeypatch.setattr(runner, "code_state", lambda: _force_clean(real()))
 
 
 def _family(n_over_n0s=(0.5, 1.0)):

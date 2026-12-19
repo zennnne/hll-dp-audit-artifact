@@ -23,15 +23,13 @@ code/
 
 ## Setup
 
-Python 3.14 and git. Some tests and every experiment read the git state of the code, so put the artifact under git
-first (from the artifact root):
+Python 3.14. git is optional (see "Re-running experiments"). From the artifact root:
 
 ```bash
-git init && git add -A && git commit -m artifact
 cd code
 python -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt      # Windows: .venv\Scripts\pip
-.venv/bin/python -m pytest                          # 471 tests, about 1–3 minutes
+.venv/bin/python -m pytest                          # 473 tests, about 1–3 minutes
 ```
 
 All commands run from `code/` (`pyproject.toml` puts it on the Python path; no install of the package is needed).
@@ -48,8 +46,10 @@ the SVG and caption are written with CRLF line endings, which is the only differ
 
 ## Re-running experiments
 
-Each experiment writes its CSV together with a config that records the git state of the code (see Setup), and refuses
-to run on a dirty working tree:
+Each experiment writes its CSV together with a config that records the git state of the code, and refuses to run on a
+dirty working tree. Outside a git repository (e.g. the downloaded ZIP) it runs anyway, prints a warning and records the
+commit and dirty flag as `null`. To record them, put the artifact under git first (`git init && git add -A && git commit
+-m artifact` from the artifact root):
 
 ```bash
 python -m experiments.j_ceiling          # e.g. a cheap computation (seconds)
@@ -84,7 +84,7 @@ grid definition, so a re-run audits the same datasets with the same per-trial se
 
 - The result files were produced in a private development repository. Each config's `git` block keeps its structure
   (`dirty: false`, and per-shard entries for sharded runs), but the commit and tree ids are replaced by `"omitted"`.
-  A re-run here records the ids of your own git repository.
+  A re-run here records the ids of your own git repository, or `null` outside git.
 - Source comments and text messages were translated to English after the runs. Numerical code was not changed, and the
   text columns of the result files were translated to match the code. `j_ceiling`, `j_ceiling_sketch`, `pred45`,
   `pred_x100` and `exact_eps` were re-run with the translated code: every number matches the shipped files (exactly, or

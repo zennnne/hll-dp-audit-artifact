@@ -122,6 +122,11 @@ def run_shard(family: Family, shard: str, keys: list[str], root: Path = SHARD_DI
     return shard_dir
 
 
+def _merged_dirty(flags: list) -> bool | None:
+    """any shard dirty → True · else any shard run outside git (null) → None · else False"""
+    return True if any(f is True for f in flags) else None if any(f is None for f in flags) else False
+
+
 def merge_shards(
     family: Family, root: Path = SHARD_DIR, out_dir: Path = OUT_DIR, allow_dirty: bool = False,
 ) -> tuple[list[SummaryRow], Path, Path]:
@@ -130,6 +135,7 @@ def merge_shards(
     Rejects (raise): family config (T / seed / ε / α …) differs from `family` · duplicate point across shards · missing point
     · code tree hashes differ (commits may differ — one commit per shard) · a shard whose code was dirty at run time
     (`code_tree` = HEAD cannot see uncommitted edits) unless `allow_dirty=True` (recorded in the config)
+    · shards run outside git (`code_tree`/`dirty` null) are merged without a code check · merged `dirty` = null
     Same stop check as `run_grid` (`report_violations`) on the merged rows → config "guarantee_check" =
     number of n ≥ n₀ rows inspected + keys of rows with ε_LB > ε
     """
@@ -153,7 +159,7 @@ def merge_shards(
     ordered = [rows[pt.key] for pt in family.points()]
     git = {
         "code_tree": next(iter(gits.values()))["code_tree"],
-        "dirty": any(g["dirty"] for g in gits.values()),
+        "dirty": _merged_dirty([g["dirty"] for g in gits.values()]),
         "shards": gits,
     }
     report_violations(ordered)
