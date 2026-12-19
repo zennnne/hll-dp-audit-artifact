@@ -1,0 +1,46 @@
+{
+  "point": {
+    "p": 4,
+    "n_over_n0": 0.125,
+    "eps": 0.6931471805599453,
+    "T_search": 10000,
+    "T_eval": 100000,
+    "alpha_point": 0.00016666666666666666,
+    "data_seed": 20260925,
+    "key_seed": 9,
+    "hash_backend": "keyed_mix",
+    "scorers": [
+      "hll_estimate",
+      "llr_histogram"
+    ]
+  },
+  "source": "results/summary/full_grid.csv",
+  "distinguisher": {
+    "scorer": "llr_histogram",
+    "direction": ">=",
+    "threshold": 0.4930035205611887
+  },
+  "ct0": 1552,
+  "ct1": 0,
+  "theory_p_nonzero_eq_n_plus_1": 0.015621185302734375,
+  "theory_expected_trials": 1562.1185302734375,
+  "max_score_d1": 0.49098690009843393,
+  "in_O_d0_with_at_most_n_nonzero": [
+    [
+      4,
+      5,
+      5,
+      10
+    ],
+    [
+      3,
+      6,
+      7,
+      8
+    ]
+  ],
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}

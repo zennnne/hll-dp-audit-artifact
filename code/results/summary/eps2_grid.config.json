@@ -1,0 +1,38 @@
+{
+  "grid": {
+    "name": "eps2_grid",
+    "ps": [
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "n_over_n0s": [
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "eps": 2.0,
+    "T_search": 10000,
+    "T_eval": 100000,
+    "data_seed": 20261113,
+    "key_seed": 23,
+    "hash_backend": "keyed_mix",
+    "scorers": [
+      "hll_estimate",
+      "llr_histogram"
+    ],
+    "family_alpha": 0.01,
+    "eval_batch": 20000
+  },
+  "alpha_point": 0.00016666666666666666,
+  "family_size": 60,
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}

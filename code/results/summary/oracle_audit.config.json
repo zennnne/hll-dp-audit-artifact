@@ -1,0 +1,27 @@
+{
+  "p": 4,
+  "ns": [
+    32,
+    64,
+    128
+  ],
+  "eps": 0.6931471805599453,
+  "T_search": 10000,
+  "T_eval": 100000,
+  "alpha_point": 0.00016666666666666666,
+  "data_seed": 20260925,
+  "key_seed": 9,
+  "hash_backend": "keyed_mix",
+  "ceiling_N": 1000000,
+  "ceiling_seed": 20,
+  "claim_under_test": "pure ε · Dickens Thm 2.4 + Alg 1b",
+  "scorer": "exact_lr_oracle — exact ln P₀/P₁ under the model: ideal random hash (not keyed_mix), unbounded rank · D₀ = n+1 items, D₁ = n items",
+  "family": "outside the full_grid family · α_point = 0.01/60 (as strict as full_grid)",
+  "paired_with": "results/summary/full_grid.csv (same seeds · re-running the original scorers reproduced ct₀/ct₁)",
+  "eps_true_source": "experiments.exact_eps.eps_true_closed_form",
+  "ceiling": "ceiling_N states per world from the ideal model → fractions of LR-threshold events → count = round(T_eval·P) → eps_lb at α_point · max over thresholds × 2 directions · approximate, not a strict upper bound",
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "j_ceiling_sketch",
+  "eps_values": [
+    0.6931471805599453,
+    0.5,
+    2.0
+  ],
+  "Ts": [
+    10000,
+    100000,
+    1000000,
+    10000000,
+    100000000,
+    1000000000
+  ],
+  "alpha_point": 0.00016666666666666666,
+  "ps": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "n_over_n0s": [
+    1.0,
+    2.0,
+    4.0
+  ],
+  "claim_under_test": "pure ε · Dickens Thm 2.4 + Alg 1b",
+  "model": "ideal random hash (not keyed_mix) · keep decision per item fixed per key · D₀ = n+1 items, D₁ = n items · computation, not ε_LB · count = expected value",
+  "n": "ceil(n_over_n0 · n₀(p, ε)) · n₀ = 2ᵖ/(1 − e^{−ε}) (`dpsketch.sketches.n0`)",
+  "ceiling": "max(removal direction of J, min(addition direction of J, ln((n+1)/(n+1−m)))) · J per experiments.j_ceiling · add_sup = true add-direction ε of the sketch · a computation under the ideal-hash model, not ε_LB · count = expected value",
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}

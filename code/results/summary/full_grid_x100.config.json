@@ -1,0 +1,206 @@
+{
+  "family": {
+    "name": "full_grid_x100",
+    "grids": [
+      {
+        "name": "full_grid_x100",
+        "ps": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          0.125,
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0
+        ],
+        "eps": 0.6931471805599453,
+        "T_search": 100000,
+        "T_eval": 10000000,
+        "data_seed": 20261213,
+        "key_seed": 33,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": 20000
+      }
+    ],
+    "family_alpha": 0.01
+  },
+  "alpha_point": 0.00016666666666666666,
+  "family_size": 60,
+  "git": {
+    "code_tree": {
+      "code/dpsketch": "omitted",
+      "code/experiments": "omitted"
+    },
+    "dirty": false,
+    "shards": {
+      "p10_r0.125": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p10_r0.25": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p10_r0.5": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p10_r1": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p10_r2": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p10_r4": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r0.125": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r0.25": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r0.5": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r1": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r2": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r4": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p4": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p6": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p8": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      }
+    }
+  },
+  "allow_dirty": false,
+  "guarantee_check": {
+    "rows_checked": 15,
+    "violations": []
+  },
+  "seconds": {
+    "eps=0.693147,p=10,n=256": 512.8154212709997,
+    "eps=0.693147,p=10,n=512": 799.1121161659976,
+    "eps=0.693147,p=10,n=1024": 1355.9069512860005,
+    "eps=0.693147,p=10,n=2048": 2714.161837050002,
+    "eps=0.693147,p=10,n=4096": 5073.768900518,
+    "eps=0.693147,p=10,n=8192": 10329.405761611,
+    "eps=0.693147,p=12,n=1024": 2086.159623345,
+    "eps=0.693147,p=12,n=2048": 3871.618164783,
+    "eps=0.693147,p=12,n=4096": 6601.850809527999,
+    "eps=0.693147,p=12,n=8192": 10994.285249441,
+    "eps=0.693147,p=12,n=16384": 23626.966120383,
+    "eps=0.693147,p=12,n=32768": 32527.527608745,
+    "eps=0.693147,p=4,n=4": 63.349051143,
+    "eps=0.693147,p=4,n=8": 70.50883417399996,
+    "eps=0.693147,p=4,n=16": 87.22944652199999,
+    "eps=0.693147,p=4,n=32": 126.69798854299995,
+    "eps=0.693147,p=4,n=64": 185.59914123999988,
+    "eps=0.693147,p=4,n=128": 204.53893421800012,
+    "eps=0.693147,p=6,n=16": 176.82398092699987,
+    "eps=0.693147,p=6,n=32": 195.13043273100016,
+    "eps=0.693147,p=6,n=64": 250.89150068200024,
+    "eps=0.693147,p=6,n=128": 381.5273282920002,
+    "eps=0.693147,p=6,n=256": 597.3361770820002,
+    "eps=0.693147,p=6,n=512": 922.056857646,
+    "eps=0.693147,p=8,n=64": 130.36145171400005,
+    "eps=0.693147,p=8,n=128": 199.224873721,
+    "eps=0.693147,p=8,n=256": 365.363648088,
+    "eps=0.693147,p=8,n=512": 704.5093230970001,
+    "eps=0.693147,p=8,n=1024": 1409.838621465,
+    "eps=0.693147,p=8,n=2048": 2794.854312962
+  }
+}

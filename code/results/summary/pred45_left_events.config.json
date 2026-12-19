@@ -1,0 +1,129 @@
+{
+  "label": "ideal hash · not ε_LB",
+  "claim_under_test": "pure ε · Dickens Thm 2.4 + Alg 1b",
+  "families": {
+    "x10": {
+      "name": "x10",
+      "experiment": "full_grid ×10 (ε = ln 2 · 30 points)",
+      "n_points": 30,
+      "T": 1000000,
+      "alpha_point": 0.00016666666666666666
+    },
+    "sweep": {
+      "name": "sweep",
+      "experiment": "ε sweep ε ∈ {0.1, 0.25, 0.5, 1} × p ∈ {4…12} at n/n₀ = 1",
+      "n_points": 20,
+      "T": 100000,
+      "alpha_point": 0.00025
+    },
+    "left": {
+      "name": "left",
+      "experiment": "left extension n/n₀ ∈ {1/16, 1/32, 1/64} (ε = ln 2 · 14 points after removing duplicates)",
+      "n_points": 14,
+      "T": 100000,
+      "alpha_point": 0.00035714285714285714
+    },
+    "existing": {
+      "name": "existing",
+      "experiment": "full_grid (ε = ln 2) / eps2_grid (ε = 2), already measured — 30 points each",
+      "n_points": 30,
+      "T": 100000,
+      "alpha_point": 0.00016666666666666666
+    }
+  },
+  "abnormal_exceedance_criterion": "Criterion for 'abnormally above' (locked before the results came back): per point, the measured ε_LB (multi-run) is compared with (1) ceiling = the J ceiling at count = round(T·P) (expected value) and (2) abnormal_above = the same ceiling but with every event's counts pushed to the noise edge: numerator = upper 1−β quantile of Bin(T, P_num), denominator = lower β quantile of Bin(T, P_den) · β = that family's α_point (same Bonferroni as the audit) · max over all events J ≤ t / J > t in both directions, like ceiling · ε_LB ≤ ceiling → '≤ ceiling' · ceiling < ε_LB ≤ abnormal_above → 'above ceiling within count noise' (not abnormal · count = expected value, not an upper edge for every run) · ε_LB > abnormal_above → 'abnormally above' = stop and check (bug / keyed_mix deviating from the ideal hash) before reporting anything · not a privacy conclusion · 🔒 tightened 2026-12-09 (before any result came back): at n/n₀ ≥ 1 the true ε under an ideal hash = ε exactly → abnormal_effective = min(abnormal_above, ε) · ε_LB > ε there → 'above ε = guarantee violated (1−α) · stop and check' (decided before comparing with ceiling, because the add-direction J ceiling can exceed ε at n ≥ n₀ · same stop check as runner · not a privacy conclusion) · n/n₀ < 1 (true ε = ∞) → abnormal_effective = abnormal_above",
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  },
+  "model": "ideal random hash (not keyed_mix) · keep decision per item fixed per key · D₀ = n+1 items, D₁ = n items · computation, not ε_LB",
+  "left_points": [
+    [
+      4,
+      2,
+      0.0625
+    ],
+    [
+      4,
+      1,
+      0.03125
+    ],
+    [
+      6,
+      8,
+      0.0625
+    ],
+    [
+      6,
+      4,
+      0.03125
+    ],
+    [
+      6,
+      2,
+      0.015625
+    ],
+    [
+      8,
+      32,
+      0.0625
+    ],
+    [
+      8,
+      16,
+      0.03125
+    ],
+    [
+      8,
+      8,
+      0.015625
+    ],
+    [
+      10,
+      128,
+      0.0625
+    ],
+    [
+      10,
+      64,
+      0.03125
+    ],
+    [
+      10,
+      32,
+      0.015625
+    ],
+    [
+      12,
+      512,
+      0.0625
+    ],
+    [
+      12,
+      256,
+      0.03125
+    ],
+    [
+      12,
+      128,
+      0.015625
+    ]
+  ],
+  "dropped_duplicates": [
+    [
+      4,
+      0.015625,
+      1
+    ]
+  ],
+  "n_rule": "n = round(n/n₀ · n₀), then forced ≥ 1 · duplicate (p, n) removed",
+  "event": "n+1 non-empty registers · P = π₀^{n+1} ∏_{i=0}^{n} (m−i)/m · D₁ cannot produce it",
+  "predicted_eps_lb_event": "eps_lb(round(T·P), 0, T, α_point) = what this single event gives if count = expected value",
+  "may_exceed_ln2_via_other_events": "the support-mismatch event predicts ≤ ln 2 but the J ceiling > ln 2 → ε_LB may legitimately read above ln 2 through other events (unusually large J), not above the J ceiling · not abnormal · consistent with true ε = ∞",
+  "may_exceed_ln2_via_other_events_points": [
+    [
+      8,
+      16
+    ]
+  ]
+}

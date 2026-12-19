@@ -1,0 +1,9 @@
+[project]
+name = "dpsketch"
+version = "0.1.0"
+description = "Empirical DP audit of HyperLogLog with down-sampling (pure epsilon-DP)"
+requires-python = ">=3.14"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

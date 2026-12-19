@@ -1,0 +1,118 @@
+{
+  "family": {
+    "name": "full_grid_x10",
+    "grids": [
+      {
+        "name": "full_grid_x10",
+        "ps": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          0.125,
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0
+        ],
+        "eps": 0.6931471805599453,
+        "T_search": 100000,
+        "T_eval": 1000000,
+        "data_seed": 20261211,
+        "key_seed": 31,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": 20000
+      }
+    ],
+    "family_alpha": 0.01
+  },
+  "alpha_point": 0.00016666666666666666,
+  "family_size": 60,
+  "git": {
+    "code_tree": {
+      "code/dpsketch": "omitted",
+      "code/experiments": "omitted"
+    },
+    "dirty": false,
+    "shards": {
+      "p10": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_r4": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p12_rest": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "p4_p8": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      }
+    }
+  },
+  "allow_dirty": false,
+  "guarantee_check": {
+    "rows_checked": 15,
+    "violations": []
+  },
+  "seconds": {
+    "eps=0.693147,p=10,n=256": 99.36851337899998,
+    "eps=0.693147,p=10,n=512": 148.6285650890004,
+    "eps=0.693147,p=10,n=1024": 269.55173502100024,
+    "eps=0.693147,p=10,n=2048": 492.2029468190003,
+    "eps=0.693147,p=10,n=4096": 862.652963769,
+    "eps=0.693147,p=10,n=8192": 1881.5327348600003,
+    "eps=0.693147,p=12,n=32768": 6795.35986452,
+    "eps=0.693147,p=12,n=1024": 361.69680574400013,
+    "eps=0.693147,p=12,n=2048": 693.8385742540002,
+    "eps=0.693147,p=12,n=4096": 1114.9548630079998,
+    "eps=0.693147,p=12,n=8192": 1813.0704408840002,
+    "eps=0.693147,p=12,n=16384": 3502.051709464001,
+    "eps=0.693147,p=4,n=4": 5.819117962999826,
+    "eps=0.693147,p=4,n=8": 6.468883043000005,
+    "eps=0.693147,p=4,n=16": 8.717536656999982,
+    "eps=0.693147,p=4,n=32": 13.977371186000255,
+    "eps=0.693147,p=4,n=64": 21.16123496099999,
+    "eps=0.693147,p=4,n=128": 37.52453596699979,
+    "eps=0.693147,p=6,n=16": 11.004621029000191,
+    "eps=0.693147,p=6,n=32": 16.044398798999737,
+    "eps=0.693147,p=6,n=64": 23.289648362999742,
+    "eps=0.693147,p=6,n=128": 37.99235966800006,
+    "eps=0.693147,p=6,n=256": 70.72173951399964,
+    "eps=0.693147,p=6,n=512": 113.46931032700013,
+    "eps=0.693147,p=8,n=64": 29.487703626999973,
+    "eps=0.693147,p=8,n=128": 32.913772361000156,
+    "eps=0.693147,p=8,n=256": 79.51280221699972,
+    "eps=0.693147,p=8,n=512": 143.03297904300007,
+    "eps=0.693147,p=8,n=1024": 258.97961436800006,
+    "eps=0.693147,p=8,n=2048": 479.50455872700013
+  }
+}

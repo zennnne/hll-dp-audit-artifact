@@ -1,0 +1,89 @@
+{
+  "points": [
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "eps": 0.6931471805599453,
+  "T_search_arms": [
+    10000,
+    100000
+  ],
+  "T_eval": 100000,
+  "scorers": [
+    "hll_estimate",
+    "llr_histogram"
+  ],
+  "hash_backend": "keyed_mix",
+  "data_seed": 20261216,
+  "key_seed": 64,
+  "family_size": 24,
+  "alpha_point": 0.0004166666666666667,
+  "family": "separate from left_grid (28) · α not pooled",
+  "eval_set": "one eval set shared by all 3 arms per point · the 10⁴ arm = the first 10⁴ trials of the 10⁵ search set",
+  "event_arm": "O = n+1 non-empty registers (fixed, no search set) · ε_LB = stats.eps_lb (max with O^C)",
+  "search_eps": "selection criterion on the search set · not a claimed ε_LB",
+  "predictions": {
+    "p=4,n=2": [
+      [
+        9935,
+        10576
+      ],
+      null,
+      true
+    ],
+    "p=4,n=1": [
+      [
+        22991,
+        23886
+      ],
+      null,
+      true
+    ],
+    "p=6,n=8": [
+      [
+        75,
+        145
+      ],
+      false,
+      true
+    ],
+    "p=8,n=8": [
+      [
+        128,
+        215
+      ],
+      false,
+      true
+    ]
+  },
+  "causes": {
+    "p=4,n=2": "T_search",
+    "p=4,n=1": "not attributable (10⁴ finds the event · left_grid not replicated)",
+    "p=6,n=8": "scorer",
+    "p=8,n=8": "scorer"
+  },
+  "seconds": {
+    "p=4,n=2": 0.980785100000503,
+    "p=4,n=1": 0.7298324000003049,
+    "p=6,n=8": 1.9608991999994032,
+    "p=8,n=8": 4.827841799999078
+  },
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}

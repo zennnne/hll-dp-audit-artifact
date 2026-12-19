@@ -1,0 +1,178 @@
+{
+  "family": {
+    "name": "eps_sweep",
+    "grids": [
+      {
+        "name": "eps_sweep_0.1",
+        "ps": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          1.0
+        ],
+        "eps": 0.1,
+        "T_search": 10000,
+        "T_eval": 100000,
+        "data_seed": 20261212,
+        "key_seed": 32,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": 20000
+      },
+      {
+        "name": "eps_sweep_0.25",
+        "ps": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          1.0
+        ],
+        "eps": 0.25,
+        "T_search": 10000,
+        "T_eval": 100000,
+        "data_seed": 20261212,
+        "key_seed": 32,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": 20000
+      },
+      {
+        "name": "eps_sweep_0.5",
+        "ps": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          1.0
+        ],
+        "eps": 0.5,
+        "T_search": 10000,
+        "T_eval": 100000,
+        "data_seed": 20261212,
+        "key_seed": 32,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": 20000
+      },
+      {
+        "name": "eps_sweep_1",
+        "ps": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          1.0
+        ],
+        "eps": 1.0,
+        "T_search": 10000,
+        "T_eval": 100000,
+        "data_seed": 20261212,
+        "key_seed": 32,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": 20000
+      }
+    ],
+    "family_alpha": 0.01
+  },
+  "alpha_point": 0.00025,
+  "family_size": 40,
+  "git": {
+    "code_tree": {
+      "code/dpsketch": "omitted",
+      "code/experiments": "omitted"
+    },
+    "dirty": false,
+    "shards": {
+      "eps0.1": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "eps0.25": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "eps0.5": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      },
+      "eps1": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      }
+    }
+  },
+  "allow_dirty": false,
+  "guarantee_check": {
+    "rows_checked": 20,
+    "violations": []
+  },
+  "seconds": {
+    "eps=0.1,p=4,n=169": 3.818356379000079,
+    "eps=0.1,p=6,n=673": 14.727499971000043,
+    "eps=0.1,p=8,n=2691": 51.060742398,
+    "eps=0.1,p=10,n=10761": 200.1751939159999,
+    "eps=0.1,p=12,n=43043": 776.9605978489999,
+    "eps=0.25,p=4,n=73": 1.458459208000022,
+    "eps=0.25,p=6,n=290": 7.154955186999814,
+    "eps=0.25,p=8,n=1158": 24.87574445400014,
+    "eps=0.25,p=10,n=4630": 81.8498423819999,
+    "eps=0.25,p=12,n=18518": 356.73153915500006,
+    "eps=0.5,p=4,n=41": 0.9989921469999672,
+    "eps=0.5,p=6,n=163": 3.347851201000026,
+    "eps=0.5,p=8,n=651": 12.67307047700001,
+    "eps=0.5,p=10,n=2603": 51.272954656000024,
+    "eps=0.5,p=12,n=10410": 204.915934536,
+    "eps=1,p=4,n=26": 0.9103280739999491,
+    "eps=1,p=6,n=102": 2.44483019900008,
+    "eps=1,p=8,n=405": 8.499235068999951,
+    "eps=1,p=10,n=1620": 33.20377749499994,
+    "eps=1,p=12,n=6480": 126.87732392499993
+  }
+}

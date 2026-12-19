@@ -1,0 +1,96 @@
+{
+  "family": {
+    "name": "left_grid",
+    "grids": [
+      {
+        "name": "left_grid_p4",
+        "ps": [
+          4
+        ],
+        "n_over_n0s": [
+          0.0625,
+          0.03125
+        ],
+        "eps": 0.6931471805599453,
+        "T_search": 10000,
+        "T_eval": 100000,
+        "data_seed": 20261215,
+        "key_seed": 35,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": null
+      },
+      {
+        "name": "left_grid",
+        "ps": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "n_over_n0s": [
+          0.0625,
+          0.03125,
+          0.015625
+        ],
+        "eps": 0.6931471805599453,
+        "T_search": 10000,
+        "T_eval": 100000,
+        "data_seed": 20261215,
+        "key_seed": 35,
+        "hash_backend": "keyed_mix",
+        "scorers": [
+          "hll_estimate",
+          "llr_histogram"
+        ],
+        "family_alpha": 0.01,
+        "eval_batch": null
+      }
+    ],
+    "family_alpha": 0.01
+  },
+  "alpha_point": 0.00035714285714285714,
+  "family_size": 28,
+  "git": {
+    "code_tree": {
+      "code/dpsketch": "omitted",
+      "code/experiments": "omitted"
+    },
+    "dirty": false,
+    "shards": {
+      "all": {
+        "commit": "omitted",
+        "dirty": false,
+        "code_tree": {
+          "code/dpsketch": "omitted",
+          "code/experiments": "omitted"
+        }
+      }
+    }
+  },
+  "allow_dirty": false,
+  "guarantee_check": {
+    "rows_checked": 0,
+    "violations": []
+  },
+  "seconds": {
+    "eps=0.693147,p=4,n=2": 0.31299749999993765,
+    "eps=0.693147,p=4,n=1": 0.23462919999997212,
+    "eps=0.693147,p=6,n=8": 0.42160279999984596,
+    "eps=0.693147,p=6,n=4": 0.30552929999998923,
+    "eps=0.693147,p=6,n=2": 0.2733175000000756,
+    "eps=0.693147,p=8,n=32": 1.5261845999998513,
+    "eps=0.693147,p=8,n=16": 1.122041999999965,
+    "eps=0.693147,p=8,n=8": 0.9076152999998612,
+    "eps=0.693147,p=10,n=128": 5.805753999999979,
+    "eps=0.693147,p=10,n=64": 3.452236800000037,
+    "eps=0.693147,p=10,n=32": 2.756735899999967,
+    "eps=0.693147,p=12,n=512": 22.918702600000188,
+    "eps=0.693147,p=12,n=256": 13.069972199999938,
+    "eps=0.693147,p=12,n=128": 10.44401710000011
+  }
+}
