@@ -80,7 +80,8 @@ def render(data, out_dir):
         ax.annotate(f"{lb:.3f}", (T, lb), xytext=(5, -2), textcoords="offset points", ha="left", va="top", fontsize=6,
                     color=BLUE)
     ax.set_xlim(Ts[0] / 2, Ts[-1] * 2)
-    ax.set_ylim(0, 1.4)
+    ax.set_ylim(-0.1, 1.85)  # room for the legend above ln 2 and for the lowest label
+    ax.set_yticks([0, 0.5, 1.0, 1.5])
     ax.set_xlabel(r"trials per dataset $T$ (log scale)")
     ax.set_ylabel(r"$\varepsilon$", labelpad=2)
     ax.legend(loc="upper left", frameon=False, fontsize=6, handlelength=1.8, borderaxespad=0.2)

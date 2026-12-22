@@ -1,4 +1,4 @@
-"""Table II of the paper (ε_LB at n = ⌈n₀⌉ for six ε) is rebuilt from `results/summary/` only"""
+"""Table III of the paper (ε_LB at n = ⌈n₀⌉ for six ε) is rebuilt from `results/summary/` only"""
 from figures.table_sweep import build_rows, format_table
 
 PAPER = [  # (ε label, p = 4, 6, 8, "10, 12", ceiling) exactly as printed in the paper

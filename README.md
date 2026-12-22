@@ -15,7 +15,7 @@ code/
   dpsketch/stats/      ε_LB estimator (Clopper–Pearson + Bonferroni)
   dpsketch/audit/      multi-run audit harness (sample splitting: threshold search set ≠ evaluation set)
   experiments/         one file per experiment → results/summary/<run>.csv + <run>.config.json
-  figures/             Figs. 2–3 and Table II, built only from results/summary/
+  figures/             Figs. 2–3 and Table III, built only from results/summary/
   tests/               unit tests and sanity gates (e.g. randomized response with known ε)
   results/summary/     result tables (CSV) + the configuration that produced each one (JSON)
   results/figures/     Figs. 2–3 (pdf/svg/png) + the generated caption of Fig. 3
@@ -34,12 +34,12 @@ python -m venv .venv
 
 All commands run from `code/` (`pyproject.toml` puts it on the Python path; no install of the package is needed).
 
-## Reproduce Figs. 2–3 and Table II (seconds, from the shipped CSVs)
+## Reproduce Figs. 2–3 and Table III (seconds, from the shipped CSVs)
 
 ```bash
 python -m figures.fig_t_sweep    # Fig. 2 → results/figures/fig_t_sweep.{pdf,svg,png}
 python -m figures.fig_part_a     # Fig. 3 → results/figures/fig_part_a.{pdf,svg,png} + fig_part_a_caption.md
-python -m figures.table_sweep    # prints Table II
+python -m figures.table_sweep    # prints Table III
 ```
 
 The figure files are reproducible: regenerating them gives the shipped files again (no timestamps embedded; on Windows
@@ -67,16 +67,16 @@ grid definition, so a re-run audits the same datasets with the same per-trial se
 
 | Paper | Script (`experiments/` unless noted) | Result file(s) in `results/summary/` |
 |---|---|---|
-| Table I (runs) | `full_grid`, `full_grid_x10`, `full_grid_x100`, `left_grid`, `left_grid_cause` (follow-up), `eps_sweep`, `eps_grid` (ε = 2), `oracle_audit` | `<run>.config.json` (T, α_point, points) |
+| Table II (runs) | `full_grid`, `full_grid_x10`, `full_grid_x100`, `left_grid`, `left_grid_cause` (follow-up), `eps_sweep`, `eps_grid` (ε = 2), `oracle_audit` | `<run>.config.json` (T, α_point, points) |
 | Fig. 2 (running example vs T) | `figures/fig_t_sweep.py` | `full_grid.csv`, `full_grid_x10.csv`, `full_grid_x100.csv` (p = 4, n = 32), `j_ceiling_sketch.csv` |
 | Fig. 2: optimal-scorer crosses (0.14 / 0.24 / 0.32), Sec. V | `lr_ceiling_tsweep` | `lr_ceiling_tsweep.csv` |
-| Table III (upper bound on δ through J) | `j_privacy_profile` | `j_privacy_profile.csv` (`log10_delta`, rows n/n₀ = 1) |
+| Table I (upper bound on δ through J) | `j_privacy_profile` | `j_privacy_profile.csv` (`log10_delta`, rows n/n₀ = 1) |
 | Fig. 3: blue ε_LB | `full_grid_x10`, `left_grid` | `full_grid_x10.csv`, `left_grid.csv` |
 | Fig. 3: grey J ceiling | `pred45` | `pred45_j_ceiling.csv` (family `x10`), `pred45_left_events.csv` |
 | Fig. 3: orange true ε | `exact_eps_grid`, `pred45` | `exact_eps_grid.csv`, `pred45_left_events.csv` |
 | Fig. 3 (figure + caption counts) | `figures/fig_part_a.py` | reads the files above |
-| Table II | `figures/table_sweep.py` | `eps_sweep.csv`, `full_grid.csv`, `eps2_grid.csv`, `pred45_j_ceiling.csv`, `j_ceiling_sketch.csv` |
-| Sec. IV-B: the bound of Proposition 2 is approached (40 rows; p = 4 enumeration + simulation) | `exact_eps_grid`, `exact_eps`, `exact_eps_stretch` | `exact_eps_grid.csv`, `exact_eps.csv`, `exact_eps_stretch.csv` |
+| Table III | `figures/table_sweep.py` | `eps_sweep.csv`, `full_grid.csv`, `eps2_grid.csv`, `pred45_j_ceiling.csv`, `j_ceiling_sketch.csv` |
+| Sec. IV-B: the bound of Proposition 2 is approached (the 30 of 40 rows with n ≥ m; p = 4 enumeration + simulation) | `exact_eps_grid`, `exact_eps`, `exact_eps_stretch` | `exact_eps_grid.csv`, `exact_eps.csv`, `exact_eps_stretch.csv` |
 | Sec. IV: J ceiling (0.352 / 0.578 / 0.803) and sketch ceiling | `j_ceiling`, `j_ceiling_sketch`, `pred45`, `pred_x100` | `j_ceiling*.csv`, `pred45_j_ceiling.csv`, `pred_x100_j_ceiling.csv` |
 | Sec. V: n ≥ n₀ at T = 10⁵ / 10⁶ / 10⁷ | `full_grid`, `full_grid_x10`, `full_grid_x100` | `full_grid*.csv` |
 | Sec. V: LR scorer at p = 4, 6 | `oracle_audit` (`python -m experiments.oracle_audit 6` for p = 6) | `oracle_audit.csv`, `oracle_audit_p6.csv` |

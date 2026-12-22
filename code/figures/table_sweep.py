@@ -1,4 +1,4 @@
-"""Table II of the paper — ε_LB at n = ⌈n₀⌉, T_eval = 10⁵, for six ε · reads only `results/summary/`
+"""Table III of the paper — ε_LB at n = ⌈n₀⌉, T_eval = 10⁵, for six ε · reads only `results/summary/`
 
 - ε_LB (multi-run audit): `eps_sweep.csv` (ε = 0.1, 0.25, 0.5, 1) · `full_grid.csv` (ln 2) · `eps2_grid.csv` (ε = 2)
 - ceiling at p = 4 (a computation under the ideal-hash model, not ε_LB): J ceiling from `pred45_j_ceiling.csv`
