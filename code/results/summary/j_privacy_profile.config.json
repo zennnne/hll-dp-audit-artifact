@@ -1,0 +1,30 @@
+{
+  "name": "j_privacy_profile",
+  "ps": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "n_over_n0s": [
+    1,
+    2,
+    4
+  ],
+  "eps": 0.6931471805599453,
+  "eps_primes": [
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "claim_under_test": "pure ε · Dickens Thm 2.4 + Alg 1b",
+  "model": "ideal random hash (not keyed_mix) · sketch = post-processing of J · D₀ = n+1 items, D₁ = n items",
+  "n_rule": "n = ceil((n/n0) * n0)",
+  "meaning": "δ_J(ε') = max over directions of the hockey-stick divergence of the J pair · upper bound on the sketch's δ under the ideal-hash model (post-processing) · a computation, not an ε_LB",
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}

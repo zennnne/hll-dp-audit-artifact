@@ -5,6 +5,7 @@ Reads only from `results/summary/`:
 - ε_LB (multi-run · audit numbers): `full_grid.csv` (T_eval = 10⁵) · `full_grid_x10.csv` (10⁶) · `full_grid_x100.csv` (10⁷)
 - J ceiling and sketch ceiling (computations under the ideal-hash model, expected counts · not ε_LB):
   `j_ceiling_sketch.csv` columns `ceiling_j`, `ceiling_sketch`
+- LR-scorer ceiling (Monte Carlo, expected counts · computation, not ε_LB): `lr_ceiling_tsweep.csv` column `ceiling_lr`
 - true ε = ε at n ≥ n₀ → drawn as the ε = ln 2 line
 
 Run: `python -m figures.fig_t_sweep` from `code/` → `results/figures/fig_t_sweep.{pdf,svg,png}`
@@ -43,7 +44,13 @@ def load(summary=SUMMARY):
         and math.isclose(float(r["alpha_point"]), alpha)
     )
     assert len({T for T, *_ in ceil}) == len(ceil), "one ceiling row per T"
-    return {"audit": [(T, lb) for T, lb, *_ in audit], "ceil": ceil, "eps": eps}
+    lr = sorted(
+        (int(r["T"]), float(r["ceiling_lr"]))
+        for r in _rows("lr_ceiling_tsweep.csv", summary)
+        if r["p"] == P and r["n"] == N and math.isclose(float(r["eps"]), eps)
+        and math.isclose(float(r["alpha_point"]), alpha)
+    )
+    return {"audit": [(T, lb) for T, lb, *_ in audit], "ceil": ceil, "lr": lr, "eps": eps}
 
 
 BLUE, GREY = "#0072B2", "#7f7f7f"
@@ -65,10 +72,12 @@ def render(data, out_dir):
             label=r"$J$ ceiling (computed)")
     ax.plot(Ts, [s for *_, s in data["ceil"]], color=GREY, lw=1.0, marker="_", ms=6,
             label="sketch ceiling (computed)")
+    ax.plot([T for T, _ in data["lr"]], [c for _, c in data["lr"]], color=GREY, ls="--", lw=0.8, marker="x", ms=3,
+            label="optimal-scorer ceiling (simulated)")
     ax.plot([T for T, _ in data["audit"]], [lb for _, lb in data["audit"]], ls="", marker="o", ms=4,
             color=BLUE, label=r"audit $\varepsilon_{\mathrm{LB}}$")
     for T, lb in data["audit"]:
-        ax.annotate(f"{lb:.3f}", (T, lb), xytext=(0, 5), textcoords="offset points", ha="center", fontsize=6,
+        ax.annotate(f"{lb:.3f}", (T, lb), xytext=(5, -2), textcoords="offset points", ha="left", va="top", fontsize=6,
                     color=BLUE)
     ax.set_xlim(Ts[0] / 2, Ts[-1] * 2)
     ax.set_ylim(0, 1.4)
@@ -88,6 +97,7 @@ def main():
     render(data, SUMMARY.parent / "figures")
     print("audit", data["audit"])
     print("ceil", data["ceil"])
+    print("lr", data["lr"])
 
 
 if __name__ == "__main__":

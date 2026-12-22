@@ -1,0 +1,23 @@
+{
+  "name": "lr_ceiling_tsweep",
+  "p": 4,
+  "n": 32,
+  "eps": 0.6931471805599453,
+  "Ts": [
+    100000,
+    1000000,
+    10000000
+  ],
+  "alpha_point": 0.00016666666666666666,
+  "N": 40000000,
+  "seed": 20261222,
+  "claim_under_test": "pure ε · Dickens Thm 2.4 + Alg 1b",
+  "model": "ideal random hash (not keyed_mix), unbounded rank · D₀ = n+1 items, D₁ = n items",
+  "scorer": "exact_lr_oracle — exact ln P₀/P₁ under the model",
+  "ceiling": "N states per world → fractions of LR-threshold events → count = round(T·P) → eps_lb at α_point · max over thresholds × 2 sides · approximate, not a strict upper bound · halves = MC spread",
+  "seconds": 648,
+  "git": {
+    "commit": "omitted",
+    "dirty": false
+  }
+}
