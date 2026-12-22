@@ -111,6 +111,7 @@ def summarize(pts):
 
 
 BLUE, ORANGE, GREY = "#0072B2", "#D55E00", "#7f7f7f"  # Okabe–Ito (colour-blind safe)
+RUNNING_EXAMPLE = ("x10", 4, 1.0)  # (family, p, n/n₀): the paper's running example (m = 16, n = n₀ = 32)
 
 
 def render(pts, out_dir):
@@ -159,6 +160,10 @@ def render(pts, out_dir):
             filled = pt.family == "x10"
             (band if pt.in_zero_band else ax).plot(x, 0.62 if pt.in_zero_band else pt.eps_lb, marker="o", ms=3.6,
                                                    mfc=BLUE if filled else "white", mec=BLUE, mew=0.9, zorder=4)
+            if (pt.family, pt.p, pt.n_over_n0) == RUNNING_EXAMPLE:  # ring + label: the paper's running example
+                ax.plot(x, pt.eps_lb, marker="o", ms=8, mfc="none", mec="black", mew=0.7, zorder=5)
+                ax.annotate("running\nexample", (x, pt.eps_lb), xytext=(-4, -14), textcoords="offset points",
+                            ha="right", va="top", fontsize=5.5, linespacing=0.9)
         band.set_ylim(0, 1)
         band.set_yticks([])
         band.set_facecolor("#f2f2f2")
@@ -168,14 +173,14 @@ def render(pts, out_dir):
         ax.tick_params(axis="x", which="both", length=0)
         if k == 0:
             ax.set_ylabel("ε (log scale)")
-            band.set_ylabel("= 0 (audit can't\ndistinguish)", rotation=0, ha="right", va="center", fontsize=5.5,
-                            linespacing=0.95)
+            band.set_ylabel("$\\varepsilon_{\\mathrm{LB}}$ = 0\n(not evidence\nof privacy)", rotation=0, ha="right",
+                            va="center", fontsize=6, linespacing=0.95)
     axes[1, len(ps) // 2].set_xlabel("n / n₀ (log₂)")
 
     handles = [
-        Line2D([], [], ls="", marker="o", ms=3.6, mfc=BLUE, mec=BLUE, label=f"ε_LB, T = {_tex_T(stats['T_x10'])}"),
-        Line2D([], [], ls="", marker="o", ms=3.6, mfc="white", mec=BLUE, label=f"ε_LB, T = {_tex_T(stats['T_left'])}"),
-        Line2D([], [], ls="", marker="_", ms=7, mew=1.4, color=GREY, label="J ceiling (computed, not ε_LB)"),
+        Line2D([], [], ls="", marker="o", ms=3.6, mfc=BLUE, mec=BLUE, label=f"$\\varepsilon_{{\\mathrm{{LB}}}}$, T = {_tex_T(stats['T_x10'])}"),
+        Line2D([], [], ls="", marker="o", ms=3.6, mfc="white", mec=BLUE, label=f"$\\varepsilon_{{\\mathrm{{LB}}}}$, T = {_tex_T(stats['T_left'])}"),
+        Line2D([], [], ls="", marker="_", ms=7, mew=1.4, color=GREY, label="J ceiling (computed, not an audit result)"),
         Line2D([], [], ls="--", lw=0.8, color="black", label="ε = ln 2"),
         Line2D([], [], ls="", marker="^", ms=4.5, mfc="none", mec=ORANGE, label="true ε = ln(m+1)"),
         Line2D([], [], ls="", marker=r"$\infty$", ms=7, mew=0, color=ORANGE, label="true ε = ∞"),

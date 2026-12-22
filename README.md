@@ -1,6 +1,6 @@
 # Artifact: empirical DP audit of HyperLogLog with down-sampling
 
-Code and result files behind the paper's numbers, Fig. 2 and Tables I–II. The mechanism under test is HyperLogLog with
+Code and result files behind the paper's numbers, Figs. 2–3 and Tables I–II. The mechanism under test is HyperLogLog with
 the down-sampling of Dickens et al. (Algorithm 1b) under a secret hash seed, audited for pure ε-DP (their Theorem 2.4).
 
 Every ε_LB reported is an **indicative empirical lower bound** from a multi-run audit (Clopper–Pearson, Bonferroni,
@@ -15,10 +15,10 @@ code/
   dpsketch/stats/      ε_LB estimator (Clopper–Pearson + Bonferroni)
   dpsketch/audit/      multi-run audit harness (sample splitting: threshold search set ≠ evaluation set)
   experiments/         one file per experiment → results/summary/<run>.csv + <run>.config.json
-  figures/             Fig. 2 and Table II, built only from results/summary/
+  figures/             Figs. 2–3 and Table II, built only from results/summary/
   tests/               unit tests and sanity gates (e.g. randomized response with known ε)
   results/summary/     result tables (CSV) + the configuration that produced each one (JSON)
-  results/figures/     Fig. 2 (pdf/svg/png) + its generated caption
+  results/figures/     Figs. 2–3 (pdf/svg/png) + the generated caption of Fig. 3
 ```
 
 ## Setup
@@ -29,20 +29,21 @@ Python 3.14. git is optional (see "Re-running experiments"). From the artifact r
 cd code
 python -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt      # Windows: .venv\Scripts\pip
-.venv/bin/python -m pytest                          # 473 tests, about 1–3 minutes
+.venv/bin/python -m pytest                          # 476 tests, about 1–3 minutes
 ```
 
 All commands run from `code/` (`pyproject.toml` puts it on the Python path; no install of the package is needed).
 
-## Reproduce Fig. 2 and Table II (seconds, from the shipped CSVs)
+## Reproduce Figs. 2–3 and Table II (seconds, from the shipped CSVs)
 
 ```bash
-python -m figures.fig_part_a     # → results/figures/fig_part_a.{pdf,svg,png} + fig_part_a_caption.md
+python -m figures.fig_t_sweep    # Fig. 2 → results/figures/fig_t_sweep.{pdf,svg,png}
+python -m figures.fig_part_a     # Fig. 3 → results/figures/fig_part_a.{pdf,svg,png} + fig_part_a_caption.md
 python -m figures.table_sweep    # prints Table II
 ```
 
 The figure files are reproducible: regenerating them gives the shipped files again (no timestamps embedded; on Windows
-the SVG and caption are written with CRLF line endings, which is the only difference).
+the SVGs and caption are written with CRLF line endings, which is the only difference).
 
 ## Re-running experiments
 
@@ -65,11 +66,12 @@ grid definition, so a re-run audits the same datasets with the same per-trial se
 
 | Paper | Script (`experiments/` unless noted) | Result file(s) in `results/summary/` |
 |---|---|---|
-| Table I (runs) | `full_grid`, `full_grid_x10`, `full_grid_x100`, `left_grid`, `eps_sweep`, `eps_grid` (ε = 2), `oracle_audit` | `<run>.config.json` (T, α_point, points) |
-| Fig. 2: blue ε_LB | `full_grid_x10`, `left_grid` | `full_grid_x10.csv`, `left_grid.csv` |
-| Fig. 2: grey J ceiling | `pred45` | `pred45_j_ceiling.csv` (family `x10`), `pred45_left_events.csv` |
-| Fig. 2: orange true ε | `exact_eps_grid`, `pred45` | `exact_eps_grid.csv`, `pred45_left_events.csv` |
-| Fig. 2 (figure + caption counts) | `figures/fig_part_a.py` | reads the files above |
+| Table I (runs) | `full_grid`, `full_grid_x10`, `full_grid_x100`, `left_grid`, `left_grid_cause` (follow-up), `eps_sweep`, `eps_grid` (ε = 2), `oracle_audit` | `<run>.config.json` (T, α_point, points) |
+| Fig. 2 (running example vs T) | `figures/fig_t_sweep.py` | `full_grid.csv`, `full_grid_x10.csv`, `full_grid_x100.csv` (p = 4, n = 32), `j_ceiling_sketch.csv` |
+| Fig. 3: blue ε_LB | `full_grid_x10`, `left_grid` | `full_grid_x10.csv`, `left_grid.csv` |
+| Fig. 3: grey J ceiling | `pred45` | `pred45_j_ceiling.csv` (family `x10`), `pred45_left_events.csv` |
+| Fig. 3: orange true ε | `exact_eps_grid`, `pred45` | `exact_eps_grid.csv`, `pred45_left_events.csv` |
+| Fig. 3 (figure + caption counts) | `figures/fig_part_a.py` | reads the files above |
 | Table II | `figures/table_sweep.py` | `eps_sweep.csv`, `full_grid.csv`, `eps2_grid.csv`, `pred45_j_ceiling.csv`, `j_ceiling_sketch.csv` |
 | Sec. IV: true ε formula, witnesses, Appendix D (40 rows; p = 4 enumeration + simulation) | `exact_eps_grid`, `exact_eps`, `exact_eps_stretch` | `exact_eps_grid.csv`, `exact_eps.csv`, `exact_eps_stretch.csv` |
 | Sec. IV: J ceiling (0.352 / 0.578 / 0.803) and sketch ceiling | `j_ceiling`, `j_ceiling_sketch`, `pred45`, `pred_x100` | `j_ceiling*.csv`, `pred45_j_ceiling.csv`, `pred_x100_j_ceiling.csv` |
